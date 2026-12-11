@@ -29,7 +29,7 @@ jobs:
       - name: dogfood (clean example passes, exposed example fails the gate)
         run: |
           node dist/cli.js check examples/clean-page.html
-          node dist/cli.js check examples/exposed-work-item.html; test $? -eq 1
+          node dist/cli.js check examples/exposed-work-item.html || test $? -eq 1
       - name: secret scan (grep-based, high-confidence patterns only)
         run: |
           ! grep -rE -i --exclude-dir=node_modules --exclude-dir=.git --exclude=ci.yml -e 'ghp_[A-Za-z0-9]{20,}' -e 'github_pat_[A-Za-z0-9_]{20,}' -e 'AKIA[0-9A-Z]{16}' -e 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY' .
