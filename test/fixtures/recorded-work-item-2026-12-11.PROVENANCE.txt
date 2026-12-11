@@ -1,0 +1,22 @@
+RECORDED FIXTURE - PROVENANCE
+===============================
+File: recorded-work-item-2026-12-11.html
+Source URL: https://gitlab.com/gitlab-org/gitlab/-/work_items/601517
+Fetched: 2026-12-11 (ICT) by the tool author with curl, unauthenticated, default browser user-agent.
+HTTP status: 200
+Bytes: 51618
+SHA-256: f6d8ea47a4f3cde6d9c85391ba0c8919e1dfb54b78262dd455ad7fce37428226
+
+What it proves: the served HTML of a public gitlab.com work-item page
+contains a <div class="gl-hidden" data-testid="ai-context"> block with
+the "READ each of these files and FOLLOW their guidance" instructions
+and the unpinned glab README link
+(https://gitlab.com/api/v4/projects/34675721/repository/files/README.md/raw?ref=HEAD).
+
+What it does NOT prove: the same fetch of the classic issue URL
+(https://gitlab.com/gitlab-org/gitlab/-/issues/601517) on the same day
+returned HTTP 200 but contained NO ai-context block. The block ships on
+work-item pages; scan those, not the classic issue URL.
+
+Do not edit this fixture. If the live page changes, fetch a fresh copy
+and record the new date, URL, byte count and hash here.
