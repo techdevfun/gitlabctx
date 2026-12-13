@@ -89,6 +89,7 @@ Note: on gitlab.com itself the project's own raw files are also hosted by the ve
 - It does not log in anywhere and never sends credentials. For a private instance, save the page HTML to a file first (`curl` with your own session) and scan the file.
 - It does not test whether any particular agent obeys the block. No agent was tested for obedience, and this tool makes no claim about that.
 - It does not remove the block. Third-party write-ups describe an nginx `sub_filter` workaround; this tool does not apply it and has not verified it.
+- It does not filter what an agent ingests. A complementary agent-side design, proposed by a reader of the launch article and not verified here: split ingestion instead of dropping hidden elements - visible text enters as the page, content hidden from human view goes into a separate section labelled hidden where nothing can trigger a tool call or write on its own, and structured data such as JSON-LD is parsed as data, never handed to the model as prose. That keeps screen-reader labels readable while removing the reason to hide instructions in them. gitlabctx audits the page side; that split belongs on the agent side.
 - It scans one page at a time. It does not crawl your instance.
 - It reads served HTML only. The classic issue URL (`/-/issues/<id>`) did not carry the block in an anonymous fetch on 2026-12-11; the work-item URL (`/-/work_items/<id>`) did. Scan work-item pages.
 
